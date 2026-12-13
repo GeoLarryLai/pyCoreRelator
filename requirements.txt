@@ -9,9 +9,6 @@ networkx>=2.6
 Pillow>=8.3.0
 imageio>=2.9.0          # For GIF/video animation creation
 
-# Audio/signal processing for DTW algorithms
-librosa>=0.9.0
-
 # Progress bars and parallel processing
 tqdm>=4.60.0
 joblib>=1.1.0
@@ -32,9 +29,9 @@ kneed>=0.8.0            # Kneedle algorithm for elbow/knee detection (e.g. optim
 xgboost>=1.6.0          # For XGBoost ML models
 lightgbm>=3.3.0         # For LightGBM ML models
 
-# Optional dependencies for interactive Jupyter notebooks:
-# Uncomment the following line if using interactive matplotlib widgets for datum picking
-# ipympl>=0.9.0
+# Interactive matplotlib widgets for datum picking (Jupyter notebooks)
+ipympl>=0.9.0
+scikit-image>=0.18.0
 
 # Built-in modules (no installation required):
 # sqlite3 - for database operations in path finding

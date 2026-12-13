@@ -2,7 +2,7 @@
 <p align="center">
 <a href="https://doi.org/10.5281/zenodo.17847259"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.17847259-blue" alt="DOI"></a> <a href="https://doi.org/10.1111/sed.70163"><img src="https://img.shields.io/badge/paper-10.1111%2Fsed.70163-blue" alt="paper DOI"></a> <a href="https://github.com/GeoLarryLai/pyCoreRelator/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-lightgrey" alt="License"></a>
 <br>
-<a href="https://pypi.org/project/pycorerelator/"><img src="https://img.shields.io/badge/python-3.9%E2%80%933.13-lightgrey" alt="Python versions"></a> <a href="https://pypi.org/project/pycorerelator/"><img src="https://img.shields.io/pypi/v/pycorerelator?color=orange" alt="PyPI version"></a> <a href="https://pepy.tech/projects/pycorerelator"><img src="https://img.shields.io/pepy/dt/pycorerelator?label=pypi%20downloads&color=orange" alt="PyPI downloads"></a> <a href="https://anaconda.org/conda-forge/pycorerelator"><img src="https://img.shields.io/conda/vn/conda-forge/pycorerelator?label=conda-forge&color=green" alt="conda-forge version"></a> <a href="https://anaconda.org/conda-forge/pycorerelator"><img src="https://img.shields.io/conda/dn/conda-forge/pycorerelator?label=conda%20downloads&color=green" alt="conda downloads"></a>
+<a href="https://pypi.org/project/pycorerelator/"><img src="https://img.shields.io/badge/python-3.9%2B-lightgrey" alt="Python versions"></a> <a href="https://pypi.org/project/pycorerelator/"><img src="https://img.shields.io/pypi/v/pycorerelator?color=orange" alt="PyPI version"></a> <a href="https://pepy.tech/projects/pycorerelator"><img src="https://img.shields.io/pepy/dt/pycorerelator?label=pypi%20downloads&color=orange" alt="PyPI downloads"></a> <a href="https://anaconda.org/conda-forge/pycorerelator"><img src="https://img.shields.io/conda/vn/conda-forge/pycorerelator?label=conda-forge&color=green" alt="conda-forge version"></a> <a href="https://anaconda.org/conda-forge/pycorerelator"><img src="https://img.shields.io/conda/dn/conda-forge/pycorerelator?label=conda%20downloads&color=green" alt="conda downloads"></a>
 </p>
 
 # pyCoreRelator
@@ -13,7 +13,7 @@
 
 ### Requirements
 
-- Python 3.9 to 3.13 (Python 3.14+ is not yet supported due to dependency constraints with numba/librosa)
+- Python 3.9 or newer (tested up to 3.14)
 
 ### Install from PyPI
 
@@ -26,7 +26,7 @@ or from `conda-forge` repository with `conda`:
 conda install pycorerelator
 ```
 
-**Note:** Python 3.14+ is currently not supported because some core dependencies (particularly `numba`, which is required by `librosa`) have not yet added support for Python 3.14. Please use Python 3.9-3.13 for installation.
+**Note:** On macOS, the XGBoost and LightGBM gap-filling methods (`ml_method='xgb'` and `'xgblgbm'`, the default) need the OpenMP runtime. If they fail with a missing `libomp.dylib` error, install it with `conda install -c conda-forge llvm-openmp`. Everything else works with the plain `pip` install.
 
 ## Citation
 
@@ -178,7 +178,7 @@ pyCoreRelator/
 
 ## Dependencies
 
-Python 3.9 to 3.13 with the following packages:
+Python 3.9 or newer with the following packages:
 
 **Core Dependencies:**
 - `numpy>=1.20.0` - Numerical computing and array operations
@@ -187,7 +187,6 @@ Python 3.9 to 3.13 with the following packages:
 - `matplotlib>=3.5.0` - Plotting and visualization
 - `Pillow>=8.3.0` - Image processing
 - `imageio>=2.9.0` - GIF/video animation creation
-- `librosa>=0.9.0` - Audio/signal processing for DTW algorithms
 - `tqdm>=4.60.0` - Progress bars
 - `joblib>=1.1.0` - Parallel processing
 - `IPython>=7.25.0` - Interactive environment support
@@ -199,8 +198,7 @@ Python 3.9 to 3.13 with the following packages:
 - `scikit-learn>=1.0.0` - Machine learning algorithms and preprocessing
 - `xgboost>=1.6.0` - XGBoost gradient boosting framework
 - `lightgbm>=3.3.0` - LightGBM gradient boosting framework
-
-**Optional Dependencies:**
+- `kneed>=0.8.0` - Kneedle algorithm for elbow/knee detection
 - `ipympl>=0.9.0` - Interactive matplotlib widgets for depth picking functions (for Jupyter notebooks)
 - `scikit-image>=0.18.0` - Advanced image processing features
 

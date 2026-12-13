@@ -34,9 +34,31 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.feature_selection import SelectKBest, f_regression
 from sklearn.ensemble import RandomForestRegressor, HistGradientBoostingRegressor
-import xgboost as xgb
-import lightgbm as lgb
 from joblib import Parallel, delayed
+
+
+def _boosting_import_error(name, err):
+    return ImportError(
+        f"{name} could not be loaded ({err}). On macOS {name} needs the OpenMP runtime: "
+        "conda install -c conda-forge llvm-openmp")
+
+
+def _xgb():
+    """Import xgboost only when an XGBoost method is used, so importing pyCoreRelator never needs it."""
+    try:
+        import xgboost
+    except Exception as err:  # e.g. missing libomp.dylib on macOS
+        raise _boosting_import_error("xgboost", err) from err
+    return xgboost
+
+
+def _lgb():
+    """Import lightgbm only when the XGBoost+LightGBM method is used."""
+    try:
+        import lightgbm
+    except Exception as err:  # e.g. missing libomp.dylib on macOS
+        raise _boosting_import_error("lightgbm", err) from err
+    return lightgbm
 from .gap_filling_plots import plot_core_logs, plot_filled_data
 
 
@@ -1277,7 +1299,7 @@ def _apply_xgboost(X_train, y_train, X_pred, data_config):
     y_train = y_train.astype('float32')
 
     # Initialize and train XGBoost model
-    model = xgb.XGBRegressor(
+    model = _xgb().XGBRegressor(
         n_estimators=5000,
         learning_rate=0.003,
         max_depth=10,
@@ -1326,7 +1348,7 @@ def _apply_xgboost_lightgbm(X_train, y_train, X_pred, data_config):
     y_train = y_train.astype('float32')
 
     # Initialize models
-    xgb_model = xgb.XGBRegressor(
+    xgb_model = _xgb().XGBRegressor(
         n_estimators=3000,
         learning_rate=0.003,
         max_depth=10,
@@ -1340,7 +1362,7 @@ def _apply_xgboost_lightgbm(X_train, y_train, X_pred, data_config):
         n_jobs=-1,
     )
 
-    lgb_model = lgb.LGBMRegressor(
+    lgb_model = _lgb().LGBMRegressor(
         n_estimators=3000,
         learning_rate=0.003,
         max_depth=6,

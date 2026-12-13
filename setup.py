@@ -1,11 +1,11 @@
 from setuptools import setup, find_packages
 
-with open("README-pypi.md", "r") as fh:
+with open("README-pypi.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setup(
     name="pycorerelator",
-    version="1.0.3",
+    version="1.0.4",
     author="Larry Syu-Heng Lai",
     author_email="larrysyuhenglai@gmail.com",
     description="A package for quantitative stratigraphic correlation analysis across geological core and physical log data", 
@@ -18,7 +18,7 @@ setup(
         "Programming Language :: Python :: 3",
         "Operating System :: OS Independent",
     ],
-    python_requires=">=3.9,<3.14",
+    python_requires=">=3.9",
     install_requires=[
         "numpy>=1.20.0",
         "pandas>=1.3.0",
@@ -26,7 +26,6 @@ setup(
         "matplotlib>=3.5.0",
         "Pillow>=8.3.0",
         "imageio>=2.9.0",
-        "librosa>=0.9.0",
         "tqdm>=4.60.0",
         "joblib>=1.1.0",
         "IPython>=7.25.0",
@@ -35,10 +34,9 @@ setup(
         "opencv-python>=4.5.0",
         "scikit-learn>=1.0.0",
         "xgboost>=1.6.0",
-        "lightgbm>=3.3.0"
+        "lightgbm>=3.3.0",
+        "kneed>=0.8.0",
+        "ipympl>=0.9.0",
+        "scikit-image>=0.18.0"
     ],
-    extras_require={
-        "interactive": ["ipympl>=0.9.0"],
-        "advanced": ["scikit-image>=0.18.0"]
-    },
 )

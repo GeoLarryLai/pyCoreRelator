@@ -34,8 +34,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.feature_selection import SelectKBest, f_regression
 from sklearn.ensemble import RandomForestRegressor, HistGradientBoostingRegressor
-import xgboost as xgb
-import lightgbm as lgb
 from joblib import Parallel, delayed
 
 def plot_core_logs(data_config, file_type='clean', title=None, pickeddepth_csv=None, 

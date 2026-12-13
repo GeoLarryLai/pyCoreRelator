@@ -26,9 +26,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.widgets import Button
 from matplotlib.colors import LinearSegmentedColormap
-import librosa
-import librosa.display
-from librosa.sequence import dtw
+from .dtw_compat import dtw
 import os
 from PIL import Image as PILImage
 from IPython.display import Image, display

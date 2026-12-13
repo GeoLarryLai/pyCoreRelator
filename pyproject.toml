@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pycorerelator"
-version = "1.0.3"
+version = "1.0.4"
 description = "A package for quantitative stratigraphic correlation across geological core and physical log data"
 readme = "README-pypi.md"
 authors = [{name = "Larry Syu-Heng Lai", email = "larrysyuhenglai@gmail.com"}]
@@ -14,7 +14,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
 ]
-requires-python = ">=3.9,<3.14"
+requires-python = ">=3.9"
 dependencies = [
     "numpy>=1.20.0",
     "pandas>=1.3.0",
@@ -22,7 +22,6 @@ dependencies = [
     "matplotlib>=3.5.0",
     "Pillow>=8.3.0",
     "imageio>=2.9.0",
-    "librosa>=0.9.0",
     "tqdm>=4.60.0",
     "joblib>=1.1.0",
     "IPython>=7.25.0",
@@ -31,16 +30,12 @@ dependencies = [
     "opencv-python>=4.5.0",
     "scikit-learn>=1.0.0",
     "xgboost>=1.6.0",
-    "lightgbm>=3.3.0"
-]
-
-[project.optional-dependencies]
-interactive = [
-    "ipympl>=0.9.0"
-]
-advanced = [
+    "lightgbm>=3.3.0",
+    "kneed>=0.8.0",
+    "ipympl>=0.9.0",
     "scikit-image>=0.18.0"
 ]
+
 
 [project.urls]
 Homepage = "https://geolarrylai.com/projects/pyCoreRelator/"
