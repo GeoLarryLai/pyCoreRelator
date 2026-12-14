@@ -8,6 +8,8 @@ dynamic loader (dyld) will not reuse it. This module makes a small private copy 
 name is "@rpath/libomp.dylib", ad-hoc signs it, and loads it into the process before XGBoost or
 LightGBM is imported. It is used only when the normal import has already failed, so a system libomp
 (Homebrew, conda, MacPorts) is always preferred and nothing is changed for users who have one.
+It is skipped on Intel Macs, where scikit-learn's libomp is too old for the current XGBoost wheel,
+so Intel Mac users install OpenMP themselves.
 
 Included Functions:
 - import_with_macos_openmp_fallback: Import xgboost or lightgbm, falling back to scikit-learn's bundled libomp on macOS
@@ -17,6 +19,7 @@ import ctypes
 import hashlib
 import importlib
 import os
+import platform
 import struct
 import subprocess
 import sys
@@ -100,6 +103,10 @@ def _load_sklearn_libomp_as_rpath_libomp():
     return False
 
 
+def _is_intel_mac():
+    return sys.platform == "darwin" and platform.machine() == "x86_64"
+
+
 def import_with_macos_openmp_fallback(module_name):
     """
     Import xgboost or lightgbm; on macOS, if the import fails because libomp is missing,
@@ -111,7 +118,7 @@ def import_with_macos_openmp_fallback(module_name):
     try:
         return importlib.import_module(module_name)
     except Exception as first_error:
-        if sys.platform != "darwin" or "libomp" not in str(first_error):
+        if sys.platform != "darwin" or _is_intel_mac() or "libomp" not in str(first_error):
             raise
         if not _load_sklearn_libomp_as_rpath_libomp():
             raise

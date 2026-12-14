@@ -40,9 +40,8 @@ from .macos_openmp_fallback import import_with_macos_openmp_fallback
 
 def _boosting_import_error(name, err):
     return ImportError(
-        f"{name} could not be loaded ({err}). On macOS {name} needs the OpenMP runtime (libomp.dylib); "
-        "pyCoreRelator uses the copy bundled with the scikit-learn wheel when none is installed, and that was "
-        "not possible here. Install one with: conda install -c conda-forge llvm-openmp (or: brew install libomp)")
+        f"{name} could not be loaded ({err}). OpenMP is missing: install it with "
+        "'conda install -c conda-forge llvm-openmp' or 'brew install libomp', then restart Python.")
 
 
 def _xgb():

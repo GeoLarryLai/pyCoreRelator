@@ -22,6 +22,9 @@ or from `conda-forge` repository with `conda`:
 conda install pycorerelator
 ```
 
+> [!NOTE]
+> On Intel Macs, the XGBoost and LightGBM gap-filling step needs OpenMP, installed with `conda install -c conda-forge llvm-openmp` or `brew install libomp`.
+
 ## Citation
 
 If you use the current pre-release of **pyCoreRelator** in your work, please cite:
