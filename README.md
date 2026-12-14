@@ -26,8 +26,6 @@ or from `conda-forge` repository with `conda`:
 conda install pycorerelator
 ```
 
-**Note:** On macOS, the XGBoost and LightGBM gap-filling methods (`ml_method='xgb'` and `'xgblgbm'`, the default) need the OpenMP runtime. If they fail with a missing `libomp.dylib` error, install it with `conda install -c conda-forge llvm-openmp`. Everything else works with the plain `pip` install.
-
 ## Citation
 
 If you use the current pre-release of **pyCoreRelator** in your work, please cite:

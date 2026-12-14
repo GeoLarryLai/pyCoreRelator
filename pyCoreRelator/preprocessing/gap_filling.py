@@ -35,30 +35,32 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.feature_selection import SelectKBest, f_regression
 from sklearn.ensemble import RandomForestRegressor, HistGradientBoostingRegressor
 from joblib import Parallel, delayed
+from .macos_openmp_fallback import import_with_macos_openmp_fallback
 
 
 def _boosting_import_error(name, err):
     return ImportError(
-        f"{name} could not be loaded ({err}). On macOS {name} needs the OpenMP runtime: "
-        "conda install -c conda-forge llvm-openmp")
+        f"{name} could not be loaded ({err}). On macOS {name} needs the OpenMP runtime (libomp.dylib); "
+        "pyCoreRelator uses the copy bundled with the scikit-learn wheel when none is installed, and that was "
+        "not possible here. Install one with: conda install -c conda-forge llvm-openmp (or: brew install libomp)")
 
 
 def _xgb():
     """Import xgboost only when an XGBoost method is used, so importing pyCoreRelator never needs it."""
     try:
-        import xgboost
+        return import_with_macos_openmp_fallback("xgboost")
     except Exception as err:  # e.g. missing libomp.dylib on macOS
         raise _boosting_import_error("xgboost", err) from err
-    return xgboost
 
 
 def _lgb():
     """Import lightgbm only when the XGBoost+LightGBM method is used."""
     try:
-        import lightgbm
+        return import_with_macos_openmp_fallback("lightgbm")
     except Exception as err:  # e.g. missing libomp.dylib on macOS
         raise _boosting_import_error("lightgbm", err) from err
-    return lightgbm
+
+
 from .gap_filling_plots import plot_core_logs, plot_filled_data
 
 

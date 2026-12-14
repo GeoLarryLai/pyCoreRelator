@@ -5,7 +5,7 @@ with open("README-pypi.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="pycorerelator",
-    version="1.0.4",
+    version="1.0.5",
     author="Larry Syu-Heng Lai",
     author_email="larrysyuhenglai@gmail.com",
     description="A package for quantitative stratigraphic correlation analysis across geological core and physical log data", 
