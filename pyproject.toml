@@ -7,7 +7,7 @@ name = "pycorerelator"
 version = "1.0.5"
 description = "A package for quantitative stratigraphic correlation across geological core and physical log data"
 readme = "README-pypi.md"
-authors = [{name = "Larry Syu-Heng Lai", email = "larrysyuhenglai@gmail.com"}]
+authors = [{name = "Larry Syu-Heng Lai", email = "geolarrylai@gmail.com"}]
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
 classifiers = [

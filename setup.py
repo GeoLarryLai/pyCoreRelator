@@ -7,7 +7,7 @@ setup(
     name="pycorerelator",
     version="1.0.5",
     author="Larry Syu-Heng Lai",
-    author_email="larrysyuhenglai@gmail.com",
+    author_email="geolarrylai@gmail.com",
     description="A package for quantitative stratigraphic correlation analysis across geological core and physical log data", 
     long_description=long_description,
     long_description_content_type="text/markdown",
